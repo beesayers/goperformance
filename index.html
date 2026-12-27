@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Providing bike tuning & maintenance services. Annual Tune ($99) and Performance Tune ($219). Parts at cost. Multi-bike discounts.">
+    <meta name="description" content="Bike tune-ups and new bike builds in Princeton, TX. Annual Tune $99, Performance Tune $219. Boxed bike builds from $50.">
     <title>Go Performance Cycling Services</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -149,87 +149,207 @@
             text-transform: uppercase;
         }
 
-        .services-grid {
+        .services-grid,
+        .builds-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 3rem;
+            gap: 1.75rem;
             max-width: 1200px;
             margin: 0 auto;
         }
 
-        .service-card {
+        .services-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .builds-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .card {
             background: white;
+            color: var(--text-color);
             border-radius: 20px;
-            padding: 2rem;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
             display: flex;
             flex-direction: column;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
         }
 
-        .service-icon {
-            width: 300px;
-            height: 300px;
-            margin: 0 auto 2rem;
-            border-radius: 50%;
-            overflow: hidden;
-        }
-
-        .service-icon img {
+        .card-photo {
             width: 100%;
-            height: 100%;
+            height: 230px;
             object-fit: cover;
+            display: block;
         }
 
-        .service-card h3 {
-            text-align: center;
-            font-size: 1.5rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .service-card .price {
-            text-align: center;
-            font-weight: 700;
-            font-size: 1.2rem;
-            margin-bottom: 1.5rem;
-            color: var(--accent-color);
-        }
-
-        .service-card ul {
-            list-style: none;
-            padding-left: 0;
+        .card-body {
+            padding: 1.75rem 2rem 2rem;
+            display: flex;
+            flex-direction: column;
             flex-grow: 1;
         }
 
-        .service-card li {
-            padding: 0.3rem 0;
-            padding-left: 1.5rem;
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.6rem;
+            line-height: 1.2;
+            color: var(--primary-color);
+        }
+
+        .card .price {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 2.5rem;
+            line-height: 1;
+            color: var(--accent-color);
+        }
+
+        .card .summary {
+            margin: 0.6rem 0 1.25rem;
+            font-size: 1.05rem;
+        }
+
+        .card h4 {
+            margin: 1.25rem 0 0.4rem;
+            font-size: 1rem;
+            color: var(--primary-color);
+        }
+
+        .card ul {
+            list-style: none;
+        }
+
+        .card li {
             position: relative;
+            padding: 0.3rem 0 0.3rem 1.9rem;
         }
 
-        .service-card li:before {
-            content: "•";
+        .card li::before {
+            content: "";
             position: absolute;
-            left: 0;
-            color: var(--accent-color);
-            font-weight: bold;
+            left: 0.35rem;
+            top: 0.62rem;
+            width: 0.4rem;
+            height: 0.75rem;
+            border: solid var(--accent-color);
+            border-width: 0 3px 3px 0;
+            transform: rotate(45deg);
         }
 
-        .note {
+        .card .if-needed li::before {
+            left: 0.1rem;
+            top: 1rem;
+            width: 0.8rem;
+            height: 0;
+            border-width: 0 0 3px;
+            transform: none;
+        }
+
+        .card .if-needed {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: 1rem;
+        }
+
+        .card small {
+            display: block;
+            font-size: 0.9rem;
+            color: #5c5c5c;
+        }
+
+        .add-on {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 1.25rem;
+            padding: 0.8rem 1rem;
+            border-radius: 12px;
+            background: var(--light-bg);
+        }
+
+        .card-button {
+            width: 100%;
+            min-height: 50px;
+            border-radius: 50px;
+            background: var(--primary-color);
+            color: white;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .card-foot {
+            margin-top: auto;
+            padding-top: 1.75rem;
+        }
+
+        .card-button:hover {
+            background: var(--accent-color);
+        }
+
+        .card-button:focus-visible {
+            outline: 3px solid var(--accent-color);
+            outline-offset: 3px;
+        }
+
+        .deals {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem 2.5rem;
+            max-width: 1200px;
+            margin: 2rem auto 0;
+            font-size: 1.05rem;
             text-align: center;
-            margin-top: 3rem;
-            font-style: italic;
-            font-size: 1.1rem;
         }
 
-        .note strong {
-            color: var(--accent-color);
-            font-style: normal;
+        .deals strong {
+            color: var(--primary-color);
         }
 
-        .note .underline {
-            text-decoration: underline;
-            text-decoration-color: var(--accent-color);
-            text-underline-offset: 3px;
+        /* Bike builds */
+        .builds {
+            padding: 5rem 4vw 6rem;
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .builds-intro {
+            max-width: 1200px;
+            margin: 0 auto 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        .builds h2 {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 2.5rem;
+            line-height: 1.15;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+        }
+
+        .builds-intro p {
+            font-size: 1.15rem;
+            max-width: 34rem;
+        }
+
+        .builds-intro svg {
+            flex: none;
+            width: 270px;
+            height: auto;
+        }
+
+        .builds .price {
+            font-size: 3.25rem;
+            margin-bottom: 0.9rem;
         }
 
         /* Schedule Section */
@@ -421,41 +541,29 @@
                 padding: 4rem 6vw;
             }
 
-            .services h2 {
+            .services h2,
+            .builds h2 {
                 font-size: 2rem;
+            }
+
+            .services h2 {
                 margin-bottom: 2rem;
             }
 
-            .services-grid {
-                grid-template-columns: 1fr;
-                gap: 2rem;
+            .builds {
+                padding: 4rem 6vw;
             }
 
-            .service-card {
+            .card-photo {
+                height: 190px;
+            }
+
+            .card-body {
                 padding: 1.5rem;
             }
 
-            .service-icon {
-                width: 200px;
-                height: 200px;
-            }
-
-            .service-card h3 {
-                font-size: 1.3rem;
-            }
-
-            .service-card .price {
-                font-size: 1.1rem;
-            }
-
-            .service-card li {
-                font-size: 0.95rem;
-                padding: 0.3rem 0;
-            }
-
-            .note {
-                font-size: 1rem;
-                margin-top: 2rem;
+            .card .if-needed {
+                grid-template-columns: minmax(0, 1fr);
             }
 
             .schedule {
@@ -559,19 +667,6 @@
                 font-size: 1.75rem;
             }
 
-            .service-icon {
-                width: 180px;
-                height: 180px;
-            }
-
-            .service-card h3 {
-                font-size: 1.2rem;
-            }
-
-            .service-card li {
-                font-size: 0.9rem;
-            }
-
             .schedule h2 {
                 font-size: 1.75rem;
             }
@@ -615,21 +710,28 @@
             justify-content: center;
         }
         
-        /* Fix bullet formatting in Services section on mobile */
-        @media (max-width: 768px) {
-        .service-card ul {
-            list-style: disc inside;
-            padding-left: 1rem;
+        @media (max-width: 900px) {
+            .services-grid,
+            .builds-grid {
+                grid-template-columns: minmax(0, 1fr);
+                max-width: 560px;
+            }
+
+            .builds-intro {
+                max-width: 560px;
+            }
+
+            .builds-intro svg {
+                width: 170px;
+            }
         }
 
-        .service-card li {
-            position: static;
-            padding-left: 0;
-        }
-
-        .service-card li::before {
-            content: none; /* remove custom positioned bullet */
-        }
+        @media (max-width: 600px) {
+            .builds-intro {
+                flex-direction: column-reverse;
+                align-items: flex-start;
+                gap: 1.25rem;
+            }
         }
     </style>
 </head>
@@ -660,52 +762,121 @@
     <section id="services" class="services">
         <h2>Our Services</h2>
         <div class="services-grid">
-            <!-- Annual Tune -->
-            <div class="service-card">
-                <div class="service-icon">
-                    <img src="assets/images/wheel.webp" alt="Annual Tune">
+            <div class="card">
+                <img class="card-photo" src="assets/images/wheel.webp" alt="Bike wheel in a truing stand">
+                <div class="card-body">
+                    <div class="card-top">
+                        <h3>Annual Tune</h3>
+                        <div class="price">$99</div>
+                    </div>
+                    <p class="summary">A yearly checkup to keep your bike riding well.</p>
+                    <ul>
+                        <li>Full bike inspection</li>
+                        <li>Frame wiped down</li>
+                        <li>Chain wiped and re-lubed</li>
+                        <li>Tires inflated to rated PSI</li>
+                        <li>Brakes tuned</li>
+                        <li>Front and rear derailleurs tuned<small>Bent hanger realignment not included</small></li>
+                        <li>Test ride</li>
+                    </ul>
+                    <div class="card-foot"><a href="#schedule" class="card-button">Book an Annual Tune</a></div>
                 </div>
-                <h3>Annual Tune</h3>
-                <div class="price">$99.00</div>
-                <ul>
-                    <li>Inspect all aspects of the bike</li>
-                    <li>Wipe down frame</li>
-                    <li>Wipe and re-lubricate chain</li>
-                    <li>Inflate tires to rated PSI</li>
-                    <li>Tune brakes</li>
-                    <li>Tune front & rear derailleurs<br>(bent hanger re-alignment not included)</li>
-                    <li>Perform test ride</li>
-                </ul>
             </div>
 
-            <!-- New Bike Performance Tune -->
-            <div class="service-card">
-                <div class="service-icon">
-                    <img src="assets/images/bench.webp" alt="New Bike Performance Tune">
+            <div class="card">
+                <img class="card-photo" src="assets/images/bench.webp" alt="Road bike on a repair stand">
+                <div class="card-body">
+                    <div class="card-top">
+                        <h3>Performance Tune</h3>
+                        <div class="price">$219</div>
+                    </div>
+                    <p class="summary">The Annual Tune, plus a much deeper clean and service.</p>
+                    <ul>
+                        <li>Frame deep cleaned</li>
+                        <li>Wheels trued (lateral)</li>
+                        <li>Derailleurs taken apart, cleaned and regreased</li>
+                        <li>Shifters and brake levers taken apart and cleaned</li>
+                    </ul>
+                    <h4>If your bike needs it <small>Labor included, parts charged at cost</small></h4>
+                    <ul class="if-needed">
+                        <li>Bent derailleur hanger fixed</li>
+                        <li>New tubes</li>
+                        <li>New brake cables, housing and pads</li>
+                        <li>New shift cables and housing</li>
+                        <li>New chain</li>
+                    </ul>
+                    <div class="add-on"><span>Add a rear hub clean and regrease</span><strong>+$25</strong></div>
+                    <div class="card-foot"><a href="#schedule" class="card-button">Book a Performance Tune</a></div>
                 </div>
-                <h3>Performance Tune</h3>
-                <div class="price">$219.00</div>
-                <ul>
-                    <li>Includes everything in Annual</li>
-                    <li>Deep clean frame</li>
-                    <li>True wheels (lateral)</li>
-                    <li>Disassemble, clean, regrease derailleurs</li>
-                    <li>Disassemble, clean shifters and brake levers</li>
-                    <li>(if needed) Fix bent derailleur hanger</li>
-                    <li>(if needed) New brake cables/housing/pads</li>
-                    <li>(if needed) New shift cables/housing</li>
-                    <li>(if needed) Tube replacement</li>
-                    <li>(if needed) Chain replacement</li>
-                    <li>Perform test ride</li>
-                    <li>(+$25) Disassemble, clean, regrease rear hub</li>
-                </ul>
             </div>
         </div>
 
-        <div class="note">
-            <p><span class="underline">Multi-bike discount: 15% off 2nd+ bike</span><br>
-            <span class="underline">Parts charged at cost</span><br>
-            (i.e. brake pads, chain, tubes)</p>
+        <div class="deals">
+            <p><strong>15% off</strong> your second bike and any after that</p>
+            <p><strong>Parts at cost</strong>, like brake pads, chains and tubes</p>
+        </div>
+    </section>
+
+    <!-- Bike Builds Section -->
+    <section id="builds" class="builds">
+        <div class="builds-intro">
+            <div>
+                <h2>New bike<br>in a box?</h2>
+                <p>Build it yourself and have me check it, or hand me the box and pick up a finished bike.</p>
+            </div>
+            <svg viewBox="0 0 300 230" aria-hidden="true">
+                <g fill="none" stroke="#8d8d8d" stroke-width="1.5"><path d="M150 92 L216.0 92.0"/><path d="M150 92 L211.0 117.3"/><path d="M150 92 L196.7 138.7"/><path d="M150 92 L175.3 153.0"/><path d="M150 92 L150.0 158.0"/><path d="M150 92 L124.7 153.0"/><path d="M150 92 L103.3 138.7"/><path d="M150 92 L89.0 117.3"/><path d="M150 92 L84.0 92.0"/><path d="M150 92 L89.0 66.7"/><path d="M150 92 L103.3 45.3"/><path d="M150 92 L124.7 31.0"/><path d="M150 92 L150.0 26.0"/><path d="M150 92 L175.3 31.0"/><path d="M150 92 L196.7 45.3"/><path d="M150 92 L211.0 66.7"/></g>
+                <circle cx="150" cy="92" r="72" fill="none" stroke="#f5f5f5" stroke-width="10"/>
+                <circle cx="150" cy="92" r="9" fill="#f5f5f5"/>
+                <path d="M40 118 L14 88 L96 88 L112 118Z" fill="#b98552"/>
+                <path d="M260 118 L286 88 L204 88 L188 118Z" fill="#b98552"/>
+                <path d="M40 118H260V222H40Z" fill="#d9a56c"/>
+                <path d="M40 118H260V128H40Z" fill="#c08d57"/>
+                <path d="M136 118H164V222H136Z" fill="rgb(255,94,26)"/>
+            </svg>
+        </div>
+        <div class="builds-grid">
+            <div class="card">
+                <div class="card-body">
+                    <div class="price">$50</div>
+                    <h3>Build Check</h3>
+                    <p class="summary">You build it. I make sure it's right.</p>
+                    <ul>
+                        <li>You put the bike together</li>
+                        <li>I inspect your work</li>
+                        <li>I attach the last few pieces</li>
+                    </ul>
+                    <div class="card-foot"><a href="sms:+19077503005?&body=Hi%20Brandon%2C%20I%27d%20like%20to%20book%20a%20Build%20Check%20%28%2450%29.%20My%20bike%20is%20a%20" class="card-button">Text me about a Build Check</a></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <div class="price">$90</div>
+                    <h3>Full Build</h3>
+                    <p class="summary">Bring me the box. I'll do the building.</p>
+                    <ul>
+                        <li>I build the bike for you</li>
+                        <li>Up to 3 hours of work</li>
+                        <li>A good fit for most new bikes</li>
+                    </ul>
+                    <div class="card-foot"><a href="sms:+19077503005?&body=Hi%20Brandon%2C%20I%27d%20like%20to%20book%20a%20Full%20Build%20%28%2490%29.%20My%20bike%20is%20a%20" class="card-button">Text me about a Full Build</a></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <div class="price">$125</div>
+                    <h3>Complex Build</h3>
+                    <p class="summary">For the bikes that take real patience.</p>
+                    <ul>
+                        <li>I build the bike for you</li>
+                        <li>No time limit, however long it takes</li>
+                        <li>Best for complex or difficult builds</li>
+                    </ul>
+                    <div class="card-foot"><a href="sms:+19077503005?&body=Hi%20Brandon%2C%20I%27d%20like%20to%20book%20a%20Complex%20Build%20%28%24125%29.%20My%20bike%20is%20a%20" class="card-button">Text me about a Complex Build</a></div>
+                </div>
+            </div>
         </div>
     </section>
 
