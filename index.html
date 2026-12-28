@@ -288,33 +288,14 @@
         }
 
         .plans-intro {
-            display: flex;
-            flex-direction: column;
-            padding: 1rem 1.5rem 1rem 2rem;
-        }
-
-        .plans-intro img {
-            width: 100%;
-            height: 110px;
-            flex-grow: 1;
-            object-fit: cover;
-            border-radius: 12px;
-            margin-bottom: 1rem;
-        }
-
-        .plans-intro .group-title {
-            margin-bottom: 0.4rem;
-        }
-
-        .plans-intro .group-text {
-            font-size: 1rem;
-            line-height: 1.45;
+            padding: 2rem;
+            align-self: end;
         }
 
         .plan {
             display: flex;
             flex-direction: column;
-            padding: 1rem 1.5rem;
+            padding: 1.5rem 1.5rem 1.75rem;
         }
 
         .plan-reset,
@@ -322,13 +303,12 @@
             background: #fff3ed;
         }
 
-        .plan-top {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: baseline;
-            justify-content: space-between;
-            gap: 0.25rem 1rem;
-            margin-bottom: 0.6rem;
+        .plan img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 1.25rem;
         }
 
         .plan h4 {
@@ -339,30 +319,26 @@
 
         .plan .price {
             font-family: 'Archivo Black', sans-serif;
-            font-size: 2.25rem;
+            font-size: 2.75rem;
             line-height: 1;
             color: var(--accent-color);
+            margin: 0.6rem 0 0.8rem;
         }
 
         .plan .card-button {
             margin-top: auto;
-            min-height: 44px;
         }
 
         .plan-text {
-            font-size: 0.95rem;
-            line-height: 1.4;
-            margin-bottom: 0.8rem;
+            margin-bottom: 1.25rem;
         }
 
         .parts-credit {
             background: white;
             border: 2px solid var(--accent-color);
             border-radius: 12px;
-            padding: 0.45rem 0.9rem;
-            margin-bottom: 0.8rem;
-            font-size: 0.95rem;
-            line-height: 1.4;
+            padding: 0.8rem 1rem;
+            margin-bottom: 1.25rem;
         }
 
         .parts-credit strong {
@@ -384,16 +360,15 @@
         .compare tbody th {
             text-align: left;
             font-weight: 600;
-            font-size: 0.95rem;
             line-height: 1.3;
             white-space: nowrap;
-            padding: 0.22rem 0.5rem 0.22rem 2rem;
+            padding: 0.4rem 0.5rem 0.4rem 2rem;
         }
 
         .compare tbody td {
             text-align: center;
             line-height: 1;
-            padding: 0.22rem 0.5rem;
+            padding: 0.4rem 0.5rem;
         }
 
         .compare tbody tr > * {
@@ -818,23 +793,7 @@
             }
 
             .plans-intro {
-                padding: 1.25rem 1.25rem 0.25rem;
-            }
-
-            .plan {
-                padding: 1.25rem;
-            }
-
-            .plan-top {
-                column-gap: 0.4rem;
-            }
-
-            .plan h4 {
-                font-size: 1.2rem;
-            }
-
-            .plan .price {
-                font-size: 2rem;
+                padding: 1.5rem 1.5rem 0.25rem;
             }
 
             .compare .col-item { width: 62%; }
@@ -867,7 +826,7 @@
 
             .compare tbody th {
                 font-size: 0.85rem;
-                padding: 0.4rem 0 0.4rem 1.1rem;
+                padding: 0.45rem 0 0.45rem 1.1rem;
             }
 
             .builds-intro svg {
@@ -922,23 +881,19 @@
             <div class="compare">
                 <div class="plans">
                     <div class="plans-intro">
-                        <img src="assets/images/bench.webp" alt="Road bike on a repair stand">
                         <h3 class="group-title">Tune-ups</h3>
-                        <p class="group-text">The Factory Reset includes everything in the Annual Tune, and more.</p>
                     </div>
                     <div class="plan">
-                        <div class="plan-top">
-                            <h4>Annual Tune</h4>
-                            <div class="price">$99</div>
-                        </div>
+                        <img src="assets/images/wheel.webp" alt="Bike wheel in a truing stand">
+                        <h4>Annual Tune</h4>
+                        <div class="price">$99</div>
                         <p class="plan-text">Your bike cleaned, adjusted and ready for another year of riding. Parts are charged at cost.</p>
                         <a href="#schedule" class="card-button">Book an Annual Tune</a>
                     </div>
                     <div class="plan plan-reset">
-                        <div class="plan-top">
-                            <h4>Factory Reset Service</h4>
-                            <div class="price">$329</div>
-                        </div>
+                        <img src="assets/images/bench.webp" alt="Road bike on a repair stand">
+                        <h4>Factory Reset Service</h4>
+                        <div class="price">$329</div>
                         <p class="plan-text">A deep clean, repair and realignment. I carefully take the parts off your bike, clean each one and put it all back together like the day you bought it.</p>
                         <p class="parts-credit"><strong>$50 parts credit included</strong> You only pay for parts if you ask for specific components.</p>
                         <a href="#schedule" class="card-button">Book a Factory Reset</a>
