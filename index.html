@@ -382,11 +382,13 @@
             color: var(--accent-color);
         }
 
-        .credit-note {
-            padding: 0.9rem 2rem;
-            border-top: 1px solid #e4e0dd;
-            font-size: 0.95rem;
-            line-height: 1.45;
+        .compare tfoot small {
+            display: block;
+            margin-top: 0.3rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            line-height: 1.4;
+            color: #5c5c5c;
         }
 
         .yes::before,
@@ -854,8 +856,8 @@
                 padding-right: 0;
             }
 
-            .credit-note {
-                padding: 0.9rem 1.1rem;
+            .compare tfoot small {
+                font-size: 0.8rem;
             }
 
             .builds-intro svg {
@@ -949,10 +951,9 @@
                         <tr><th scope="row">Wheels trued, hub regreased</th><td class="no"><span class="visually-hidden">Not included</span></td><td class="reset yes"><span class="visually-hidden">Included</span></td></tr>
                     </tbody>
                     <tfoot>
-                        <tr><th scope="row">Parts credit included</th><td>$20</td><td class="reset">$50</td></tr>
+                        <tr><th scope="row">Parts credit included<small>Parts charged at cost.<br>Want specialty parts? Just pay the difference.</small></th><td>$20</td><td class="reset">$50</td></tr>
                     </tfoot>
                 </table>
-                <p class="credit-note">Parts are charged at cost. If yours come to more than the credit, including any you ask for, you just pay the difference.</p>
             </div>
             <p class="deals"><span><strong>15% off</strong> tune-ups for your second bike and any after that</span></p>
         </div>
